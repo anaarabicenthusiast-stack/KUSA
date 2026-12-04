@@ -25,7 +25,7 @@ const FALLBACK_PASSCODE_SALT = 'f1a65ce7a70d487837d774d483ebafd8';
 const FALLBACK_PASSCODE_HASH =
   'ac7c5def69b68c9fffabd977750ddb5d7c1d52a31aa4dcaf51195cf372a4b3022d3c86ef8c7c65c5f0515da6550a671294b698bf3ccdc2c3148e60246cebe92a';
 
-const PAGE_IDS: PageId[] = ['about', 'lessons', 'exercises', 'certificates'];
+const PAGE_IDS: PageId[] = ['about', 'lessons', 'exercises', 'grades', 'certificates'];
 const VALID_FIRQAH_IDS: FirqahId[] = ['firqah1', 'firqah2', 'firqah3', 'firqah4'];
 const FIRQAH_DEFAULTS: Array<{id: FirqahId; label: string; description: string}> = [
   {id: 'firqah1', label: 'الفرقة ١', description: 'دروس ومحاضرات ومقررات الفرقة الأولى'},
@@ -87,7 +87,7 @@ function createDefaultPortalContent(): PortalContent {
         body: [
           'تُعَدُّ كلية العلوم الشرعية والعربية بجامعة صفوة للتعليم العالي صرحاً علمياً رائداً يُعنى بتأصيل العلوم الشرعية واللغوية العربية وفق منهجية علمية رصينة تجمع بين أصالة التراث ووسائل التعليم المعاصرة.',
           'تُخصَّص هذه البوابة الخاصة لطلبة الدفعة ١٤٤٨ هجرية لتيسير الوصول المباشر إلى المقررات الدراسية، والتدريبات التطبيقية، والشهادات المعتمدة عبر الروابط المعتمدة من إدارة الكلية.',
-          'لفتح أقسام الدروس والتدريبات والشهادات، يُرجى التحقق باستخدام الرقم الجامعي الخاص بالطالب المسجل في كشوفات الدفعة.',
+          'لفتح أقسام الدروس والتدريبات وكشف الدرجات والشهادات، يُرجى التحقق باستخدام الرقم الجامعي الخاص بالطالب المسجل في كشوفات الدفعة.',
         ].join('\n\n'),
         links: [],
       },
@@ -106,6 +106,14 @@ function createDefaultPortalContent(): PortalContent {
         heading: 'قسم التدريبات والأنشطة التطبيقية',
         subtitle: 'التمارين الدورية والاختبارات التدريبية لطلبة الدفعة ١٤٤٨ هـ',
         body: 'يضم هذا القسم ملفات التدريبات الأسبوعية والاختبارات التقويمية والواجبات المنهجية. اضغط على الرابط المباشر أدناه للوصول إلى ملفات التدريبات على Google Drive.',
+        links: [],
+      },
+      grades: {
+        id: 'grades',
+        navTitle: 'كشف الدرجات',
+        heading: 'قسم كشف الدرجات والنتائج',
+        subtitle: 'نتائج الاختبارات والتقارير الفصلية لطلبة الدفعة ١٤٤٨ هـ',
+        body: 'يمكن لطلبة الدفعة ١٤٤٨ هجرية الاطلاع من هنا على كشوفات الدرجات ونتائج المقررات المعتمدة عبر روابط Google Drive المخصصة من إدارة الكلية.',
         links: [],
       },
       certificates: {
@@ -433,6 +441,7 @@ async function pullFromAppsScript(
       firqahLinks: createDefaultFirqahLinks(),
     },
     exercises: {...fallback.pages.exercises, links: []},
+    grades: {...fallback.pages.grades, links: []},
     certificates: {...fallback.pages.certificates, links: []},
   };
 
@@ -741,6 +750,7 @@ export function createPortalApp(): express.Express {
       protectedNavTitles: {
         lessons: portalContent.pages.lessons.navTitle,
         exercises: portalContent.pages.exercises.navTitle,
+        grades: portalContent.pages.grades.navTitle,
         certificates: portalContent.pages.certificates.navTitle,
       },
       totalVerifiedStudents: verifiedStudentIds.size,
@@ -792,6 +802,7 @@ export function createPortalApp(): express.Express {
         pages: {
           lessons: portalContent.pages.lessons,
           exercises: portalContent.pages.exercises,
+          grades: portalContent.pages.grades,
           certificates: portalContent.pages.certificates,
         },
       };

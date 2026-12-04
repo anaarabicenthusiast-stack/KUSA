@@ -11,7 +11,7 @@ interface HeaderProps {
   onOpenAdmin: () => void;
 }
 
-const ORDERED_PAGES: PageId[] = ['about', 'lessons', 'exercises', 'certificates'];
+const ORDERED_PAGES: PageId[] = ['about', 'lessons', 'exercises', 'grades', 'certificates'];
 
 export function Header({
   activePage,
@@ -63,10 +63,10 @@ export function Header({
           </div>
         </button>
 
-        {/* Center Zone: Strictly the 4 Portal Pages */}
+        {/* Center Zone: Portal Pages */}
         <nav
           aria-label="التنقل الرئيسي للبوابة"
-          className="hidden items-center gap-2 md:flex lg:gap-3"
+          className="hidden items-center gap-1.5 md:flex lg:gap-2"
         >
           {ORDERED_PAGES.map((pageId) => {
             const isActive = activePage === pageId;
@@ -78,7 +78,7 @@ export function Header({
                 key={pageId}
                 type="button"
                 onClick={() => handleNavClick(pageId)}
-                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-medium transition-all lg:px-4 ${
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-all lg:px-3.5 lg:text-sm ${
                   isActive
                     ? 'bg-[#0B6E8C] text-white shadow-xs'
                     : 'text-[#334E60] hover:bg-[#EAF3F9] hover:text-[#0B6E8C]'

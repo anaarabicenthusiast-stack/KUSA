@@ -30,7 +30,7 @@ interface AdminDashboardModalProps {
   onPortalUpdated: (updated: PortalContent) => void;
 }
 
-const ORDERED_PAGES: PageId[] = ['about', 'lessons', 'exercises', 'certificates'];
+const ORDERED_PAGES: PageId[] = ['about', 'lessons', 'exercises', 'grades', 'certificates'];
 
 interface PendingConfirmation {
   title: string;
@@ -494,7 +494,7 @@ export function AdminDashboardModal({
       ).length;
       setConfirmation({
         title: 'تأكيد الحفظ في جدول بيانات Google Sheet',
-        description: `سيتم إرسال نصوص الصفحات الأربع و${totalGeneralLinks + totalFirqahLinks} رابطاً إلى Google Apps Script لتحديث جدول البيانات وحفظها في البوابة. هل ترغب في المتابعة؟`,
+        description: `سيتم إرسال نصوص الصفحات الخمس و${totalGeneralLinks + totalFirqahLinks} رابطاً إلى Google Apps Script لتحديث جدول البيانات وحفظها في البوابة. هل ترغب في المتابعة؟`,
         confirmLabel: 'تأكيد الحفظ والمزامنة',
         onConfirm: () => handleSaveAndSyncConfirmed(),
       });

@@ -93,6 +93,7 @@ export default function App() {
       protectedNavTitles: {
         lessons: updated.pages.lessons.navTitle,
         exercises: updated.pages.exercises.navTitle,
+        grades: updated.pages.grades.navTitle,
         certificates: updated.pages.certificates.navTitle,
       },
       totalVerifiedStudents: prev?.totalVerifiedStudents ?? 0,
@@ -103,6 +104,7 @@ export default function App() {
         pages: {
           lessons: updated.pages.lessons,
           exercises: updated.pages.exercises,
+          grades: updated.pages.grades,
           certificates: updated.pages.certificates,
         },
       });
@@ -113,6 +115,7 @@ export default function App() {
     about: publicData?.about.navTitle ?? 'نبذة عن الجامعة',
     lessons: publicData?.protectedNavTitles.lessons ?? 'الدروس',
     exercises: publicData?.protectedNavTitles.exercises ?? 'التدريبات',
+    grades: publicData?.protectedNavTitles.grades ?? 'كشف الدرجات',
     certificates: publicData?.protectedNavTitles.certificates ?? 'الشهادات',
   };
 

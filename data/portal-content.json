@@ -19,7 +19,7 @@
         {
           "id": "firqah1",
           "label": "الفرقة ١",
-          "url": "",
+          "url": "https://drive.google.com/drive/folders/15D1CPBiK6omhjETpGc5pb5xh8xb8MZGo",
           "description": "دروس ومحاضرات ومقررات الفرقة الأولى"
         },
         {
@@ -50,6 +50,14 @@
       "body": "يضم هذا القسم ملفات التدريبات الأسبوعية والاختبارات التقويمية والواجبات المنهجية. اضغط على الرابط المباشر أدناه للوصول إلى ملفات التدريبات على Google Drive.",
       "links": []
     },
+    "grades": {
+      "id": "grades",
+      "navTitle": "كشف الدرجات",
+      "heading": "قسم كشف الدرجات والنتائج",
+      "subtitle": "نتائج الاختبارات والتقارير الفصلية لطلبة الدفعة ١٤٤٨ هـ",
+      "body": "يمكن لطلبة الدفعة ١٤٤٨ هجرية الاطلاع من هنا على كشوفات الدرجات ونتائج المقررات المعتمدة عبر روابط Google Drive المخصصة من إدارة الكلية.",
+      "links": []
+    },
     "certificates": {
       "id": "certificates",
       "navTitle": "الشهادات",
@@ -62,6 +70,6 @@
   "appsScriptUrl": "https://script.google.com/macros/s/AKfycbxq2pXJy3hjxYlQgi6tvZfeqjRrFQOcy3O6QP4wmuiPWlX1Lq5Icf9iaRKO1V8tqY8G/exec",
   "spreadsheetTitle": "DATABASEKUSA",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1Z1qcNPTY7cy4bMmxrxG7EDwmwe8NZQOMyhixsTOwCD0/edit",
-  "lastSyncedAt": "2026-12-04T01:39:40.718Z",
+  "lastSyncedAt": "2026-12-04T02:20:25.006Z",
   "appsScriptSecret": ""
 }

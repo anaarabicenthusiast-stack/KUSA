@@ -1,4 +1,4 @@
-export type PageId = 'about' | 'lessons' | 'exercises' | 'certificates';
+export type PageId = 'about' | 'lessons' | 'exercises' | 'grades' | 'certificates';
 
 export type FirqahId = 'firqah1' | 'firqah2' | 'firqah3' | 'firqah4';
 
@@ -37,10 +37,10 @@ export interface PortalContent {
 
 export interface PublicPortalPayload {
   about: PageContent;
-  protectedNavTitles: Record<'lessons' | 'exercises' | 'certificates', string>;
+  protectedNavTitles: Record<'lessons' | 'exercises' | 'grades' | 'certificates', string>;
   totalVerifiedStudents: number;
 }
 
 export interface ProtectedPortalPayload {
-  pages: Record<'lessons' | 'exercises' | 'certificates', PageContent>;
+  pages: Record<'lessons' | 'exercises' | 'grades' | 'certificates', PageContent>;
 }

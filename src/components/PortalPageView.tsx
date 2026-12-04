@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ClipboardCheck,
   ExternalLink,
+  FileSpreadsheet,
   FolderOpen,
   GraduationCap,
   Info,
@@ -15,7 +16,7 @@ import type {PageContent, PageId} from '../types/portal.ts';
 interface PortalPageViewProps {
   page: PageContent;
   isStudentVerified: boolean;
-  protectedNavTitles: Record<'lessons' | 'exercises' | 'certificates', string>;
+  protectedNavTitles: Record<'lessons' | 'exercises' | 'grades' | 'certificates', string>;
   onNavigatePage: (pageId: PageId) => void;
 }
 
@@ -23,6 +24,7 @@ const SECTION_ICONS: Record<PageId, typeof BookOpen> = {
   about: Info,
   lessons: BookOpen,
   exercises: ClipboardCheck,
+  grades: FileSpreadsheet,
   certificates: Award,
 };
 
@@ -262,7 +264,7 @@ export function PortalPageView({
         </section>
       )}
 
-      {/* Quick Gate Cards on About Page pointing strictly to the 3 Protected Pages */}
+      {/* Quick Gate Cards on About Page pointing to the Protected Pages */}
       {page.id === 'about' && (
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -272,11 +274,11 @@ export function PortalPageView({
             <span className="text-xs font-medium text-[#47657A]">
               {isStudentVerified
                 ? 'تم التحقق من الرقم الجامعي — جميع الأقسام مفتوحة'
-                : 'تتطلب الأقسام الثلاثة إدخال الرقم الجامعي'}
+                : 'تتطلب هذه الأقسام إدخال الرقم الجامعي'}
             </span>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {(
               [
                 {
@@ -288,6 +290,11 @@ export function PortalPageView({
                   id: 'exercises',
                   icon: ClipboardCheck,
                   desc: 'التدريبات الأسبوعية والتمارين التطبيقية والاختبارات المنهجية.',
+                },
+                {
+                  id: 'grades',
+                  icon: FileSpreadsheet,
+                  desc: 'كشوفات الدرجات ونتائج المقررات المعتمدة عبر Google Drive.',
                 },
                 {
                   id: 'certificates',
