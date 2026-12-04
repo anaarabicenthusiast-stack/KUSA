@@ -45,7 +45,7 @@ interface SessionTokenPayload {
 }
 
 function getDataFilePath(): string {
-  if (process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+  if (process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME) {
     return '/tmp/safwa-portal-content.json';
   }
   return path.resolve(process.cwd(), 'data', 'portal-content.json');
