@@ -10,6 +10,7 @@ import {
   GraduationCap,
   Info,
   Lock,
+  Send,
 } from 'lucide-react';
 import type {PageContent, PageId} from '../types/portal.ts';
 
@@ -94,8 +95,16 @@ export function PortalPageView({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-xl bg-[#0B6E8C] px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#085A75]"
               >
-                <FolderOpen className="h-4 w-4" />
-                <span>الانتقال إلى {primaryLink.title} (Google Drive)</span>
+                {page.id === 'about' ? (
+                  <Send className="h-4 w-4" />
+                ) : (
+                  <FolderOpen className="h-4 w-4" />
+                )}
+                <span>
+                  {page.id === 'about'
+                    ? `الانضمام إلى ${primaryLink.title} (تيليجرام)`
+                    : `الانتقال إلى ${primaryLink.title} (Google Drive)`}
+                </span>
                 <ExternalLink className="h-4 w-4 opacity-90" />
               </a>
             </div>
@@ -202,22 +211,30 @@ export function PortalPageView({
         </section>
       )}
 
-      {/* Additional Google Drive Links Directory for this Page */}
+      {/* Links Directory (Telegram channels on نبذة عن الجامعة, Google Drive on other pages) */}
       {(page.id !== 'lessons' || page.links.length > 0) && (
         <section className="rounded-2xl border border-[#D6E4EE] bg-white p-6 shadow-xs sm:p-8">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#E2ECF3] pb-4">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0B6E8C]/10 text-[#0B6E8C]">
-                <FolderOpen className="h-5 w-5" />
+                {page.id === 'about' ? (
+                  <Send className="h-5 w-5" />
+                ) : (
+                  <FolderOpen className="h-5 w-5" />
+                )}
               </div>
               <div>
                 <h2 className="font-serif text-xl font-bold text-[#0F293A]">
-                  {page.id === 'lessons'
-                    ? 'روابط إضافية لقسم الدروس'
-                    : `روابط Google Drive لقسم ${page.navTitle}`}
+                  {page.id === 'about'
+                    ? 'قناة التليجرام الرسمية'
+                    : page.id === 'lessons'
+                      ? 'روابط إضافية لقسم الدروس'
+                      : `روابط Google Drive لقسم ${page.navTitle}`}
                 </h2>
                 <p className="text-xs text-[#47657A]">
-                  اضغط على أي رابط للانتقال المباشر إلى الملفات والمجلدات المعتمدة
+                  {page.id === 'about'
+                    ? 'اضغط على الرابط للانتقال مباشرة إلى قناة التليجرام الخاصة بالجامعة والدفعة'
+                    : 'اضغط على أي رابط للانتقال المباشر إلى الملفات والمجلدات المعتمدة'}
                 </p>
               </div>
             </div>
@@ -249,7 +266,9 @@ export function PortalPageView({
                   </div>
                   <div className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-[#0B6E8C]">
                     <ExternalLink className="h-3.5 w-3.5" />
-                    <span>فتح الرابط في Google Drive</span>
+                    <span>
+                      {page.id === 'about' ? 'فتح قناة التليجرام' : 'فتح الرابط في Google Drive'}
+                    </span>
                   </div>
                 </a>
               ))}
@@ -257,7 +276,9 @@ export function PortalPageView({
           ) : (
             <div className="rounded-xl border border-dashed border-[#C7DCEB] bg-[#F4F8FB] px-5 py-8 text-center">
               <p className="text-sm font-medium text-[#47657A]">
-                لم تقم الإدارة بإضافة روابط Google Drive لهذا القسم حتى الآن.
+                {page.id === 'about'
+                  ? 'لم تقم الإدارة بإضافة رابط قناة التليجرام حتى الآن.'
+                  : 'لم تقم الإدارة بإضافة روابط Google Drive لهذا القسم حتى الآن.'}
               </p>
             </div>
           )}

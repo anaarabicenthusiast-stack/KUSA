@@ -385,11 +385,16 @@ export function AdminDashboardModal({
   const handleAddLink = () => {
     if (!draft) return;
     const url = newLinkUrl.trim();
-    const title = newLinkTitle.trim() || 'رابط Google Drive';
+    const defaultTitle =
+      selectedPageId === 'about' ? 'قناة التليجرام' : 'رابط Google Drive';
+    const title = newLinkTitle.trim() || defaultTitle;
     if (!url || !isValidHttpUrl(url)) {
       setFeedback({
         type: 'error',
-        text: 'يُرجى إدخال رابط Google Drive صحيح يبدأ بـ https://',
+        text:
+          selectedPageId === 'about'
+            ? 'يُرجى إدخال رابط قناة تيليجرام صحيح يبدأ بـ https://'
+            : 'يُرجى إدخال رابط Google Drive صحيح يبدأ بـ https://',
       });
       return;
     }
@@ -958,9 +963,11 @@ export function AdminDashboardModal({
                     <section className="space-y-4 rounded-2xl border border-[#D6E4EE] bg-white p-5 shadow-xs">
                       <div className="flex items-center justify-between">
                         <h3 className="font-serif text-lg font-bold text-[#0F293A]">
-                          {selectedPageId === 'lessons'
-                            ? 'روابط Google Drive الإضافية لقسم «الدروس»'
-                            : `روابط Google Drive لقسم «${currentPage.navTitle}»`}
+                          {selectedPageId === 'about'
+                            ? 'روابط قناة التليجرام لصفحة «نبذة عن الجامعة»'
+                            : selectedPageId === 'lessons'
+                              ? 'روابط Google Drive الإضافية لقسم «الدروس»'
+                              : `روابط Google Drive لقسم «${currentPage.navTitle}»`}
                         </h3>
                         <span className="text-xs font-medium text-[#47657A]">
                           {currentPage.links.length} رابط
@@ -971,7 +978,9 @@ export function AdminDashboardModal({
                       <div className="max-h-72 space-y-3 overflow-y-auto pl-1">
                         {currentPage.links.length === 0 ? (
                           <p className="rounded-xl border border-dashed border-[#C7DCEB] bg-[#F4F8FB] p-4 text-center text-xs text-[#648296]">
-                            لا توجد روابط مضافة لهذا القسم حالياً. يمكنك إضافة رابط جديد أدناه.
+                            {selectedPageId === 'about'
+                              ? 'لا توجد روابط قنوات تيليجرام مضافة حالياً. يمكنك إضافة رابط قناة التليجرام أدناه.'
+                              : 'لا توجد روابط مضافة لهذا القسم حالياً. يمكنك إضافة رابط جديد أدناه.'}
                           </p>
                         ) : (
                           currentPage.links.map((link) => (
@@ -1005,7 +1014,11 @@ export function AdminDashboardModal({
                                 dir="ltr"
                                 value={link.url}
                                 onChange={(e) => updateLinkField(link.id, 'url', e.target.value)}
-                                placeholder="https://drive.google.com/..."
+                                placeholder={
+                                  selectedPageId === 'about'
+                                    ? 'https://t.me/...'
+                                    : 'https://drive.google.com/...'
+                                }
                                 className="w-full rounded-lg border border-[#C7DCEB] bg-white px-3 py-1.5 text-left font-mono text-xs text-[#0B6E8C] focus:border-[#0B6E8C] focus:outline-none"
                               />
 
@@ -1026,13 +1039,19 @@ export function AdminDashboardModal({
                       {/* Add New Link Form */}
                       <div className="space-y-2.5 rounded-xl border border-[#C7DCEB] bg-[#EAF3F9]/60 p-4">
                         <p className="text-xs font-bold text-[#0F293A]">
-                          إضافة رابط Google Drive جديد
+                          {selectedPageId === 'about'
+                            ? 'إضافة رابط قناة تيليجرام جديد'
+                            : 'إضافة رابط Google Drive جديد'}
                         </p>
                         <input
                           type="text"
                           value={newLinkTitle}
                           onChange={(e) => setNewLinkTitle(e.target.value)}
-                          placeholder="عنوان الرابط (مثال: المجلد العام)"
+                          placeholder={
+                            selectedPageId === 'about'
+                              ? 'عنوان القناة (مثال: القناة الرسمية للدفعة ١٤٤٨ هـ)'
+                              : 'عنوان الرابط (مثال: المجلد العام)'
+                          }
                           className="w-full rounded-lg border border-[#C7DCEB] bg-white px-3 py-2 text-xs text-[#0F293A] focus:border-[#0B6E8C] focus:outline-none"
                         />
                         <input
@@ -1040,7 +1059,11 @@ export function AdminDashboardModal({
                           dir="ltr"
                           value={newLinkUrl}
                           onChange={(e) => setNewLinkUrl(e.target.value)}
-                          placeholder="https://drive.google.com/drive/folders/..."
+                          placeholder={
+                            selectedPageId === 'about'
+                              ? 'https://t.me/your_channel'
+                              : 'https://drive.google.com/drive/folders/...'
+                          }
                           className="w-full rounded-lg border border-[#C7DCEB] bg-white px-3 py-2 text-left font-mono text-xs text-[#0F293A] placeholder:text-right placeholder:font-sans focus:border-[#0B6E8C] focus:outline-none"
                         />
                         <input
@@ -1056,7 +1079,11 @@ export function AdminDashboardModal({
                           className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#0B6E8C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#085A75]"
                         >
                           <Plus className="h-4 w-4" />
-                          <span>إضافة الرابط إلى القسم</span>
+                          <span>
+                            {selectedPageId === 'about'
+                              ? 'إضافة رابط القناة إلى الصفحة'
+                              : 'إضافة الرابط إلى القسم'}
+                          </span>
                         </button>
                       </div>
                     </section>
